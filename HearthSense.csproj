@@ -1,0 +1,95 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <OutputType>Library</OutputType>
+    <AssemblyName>HearthSense</AssemblyName>
+    <RootNamespace>HearthSense</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <!-- Required: emits SkipVerification, without which Mono blocks the merged LocalizationManager
+         from calling private game methods (MethodAccessException on Localization.AddWord). -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Deterministic>true</Deterministic>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <Version>1.0.0</Version>
+    <Authors>Alcan</Authors>
+    <Description>Hover a station, bed, fire or crop to see why it isn't working and how to fix it.</Description>
+    <NuGetAudit>false</NuGetAudit>
+    <!-- No debug info in the DLL that ships: it would hold the paths of the PC it was built on. -->
+    <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
+    <MergeDebugInfo>true</MergeDebugInfo>
+    <MergeDebugInfo Condition="'$(Configuration)' == 'Release'">false</MergeDebugInfo>
+    <!-- The game's and BepInEx's DLLs, in a Dependencies folder beside the repo or one further up. -p:ValheimDependencies=... names another. -->
+    <ValheimDependencies Condition="'$(ValheimDependencies)' == '' And Exists('$(MSBuildThisFileDirectory)..\Dependencies')">$(MSBuildThisFileDirectory)..\Dependencies</ValheimDependencies>
+    <ValheimDependencies Condition="'$(ValheimDependencies)' == ''">$(MSBuildThisFileDirectory)..\..\Dependencies</ValheimDependencies>
+    <PublicizedAssemblies>$(ValheimDependencies)\publicized_assemblies</PublicizedAssemblies>
+    <BepInExCore>$(ValheimDependencies)\Dev Build Resources\BepInEx\core</BepInExCore>
+    <!-- Real (non-publicized) game assemblies, only used by ILRepack to resolve references. -->
+    <ValheimManaged Condition="'$(ValheimManaged)' == ''">D:\SteamLibrary\steamapps\common\Valheim - Dev\valheim_Data\Managed</ValheimManaged>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="translations\*.yml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- LocalizationManager (blaxxun-boop) is merged into HearthSense.dll by ILRepack.targets. -->
+    <PackageReference Include="ILRepack.Lib.MSBuild.Task" Version="2.0.40" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="0Harmony">
+      <HintPath>$(BepInExCore)\0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="BepInEx">
+      <HintPath>$(BepInExCore)\BepInEx.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="assembly_utils">
+      <HintPath>$(PublicizedAssemblies)\assembly_utils_publicized.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="assembly_guiutils">
+      <HintPath>$(PublicizedAssemblies)\assembly_guiutils_publicized.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="assembly_valheim">
+      <HintPath>$(PublicizedAssemblies)\assembly_valheim_publicized.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine">
+      <HintPath>$(PublicizedAssemblies)\UnityEngine_publicized.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(PublicizedAssemblies)\UnityEngine.CoreModule_publicized.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.PhysicsModule">
+      <HintPath>$(PublicizedAssemblies)\UnityEngine.PhysicsModule_publicized.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.InputLegacyModule">
+      <HintPath>$(PublicizedAssemblies)\UnityEngine.InputLegacyModule_publicized.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.TextRenderingModule">
+      <HintPath>$(PublicizedAssemblies)\UnityEngine.TextRenderingModule_publicized.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UI">
+      <HintPath>$(PublicizedAssemblies)\UnityEngine.UI_publicized.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Unity.TextMeshPro">
+      <HintPath>$(PublicizedAssemblies)\Unity.TextMeshPro_publicized.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="LocalizationManager">
+      <HintPath>$(ValheimDependencies)\libs\LocalizationManager.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+</Project>

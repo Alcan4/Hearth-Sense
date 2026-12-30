@@ -1,0 +1,9 @@
+{
+  "name": "HearthSense",
+  "version_number": "1.0.0",
+  "website_url": "",
+  "description": "Tells you why fires, beds, fermenters, crops, tames, portals and roofs aren't working, with one inspect key that shows the cause.",
+  "dependencies": [
+    "denikson-BepInExPack_Valheim-5.4.2333"
+  ]
+}
